@@ -1,0 +1,7 @@
+{
+  "argumentText": "（用户在命令后面输入的内容）",
+  "projectRulesFrom": "该项目的 CLAUDE.md",
+  "projectRulesTo": "该项目的 AGENTS.md",
+  "legacyHeading": "## Shiro Workflow",
+  "agyHelpDescription": "原样输出用户工作流的使用说明。只在用户输入 /shiro-help 或明确询问这套工作流怎么用时使用。"
+}

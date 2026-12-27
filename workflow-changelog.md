@@ -2,6 +2,14 @@
 
 由 `/workflow-update` 维护，新记录写在最上面。
 
+## 2026-12-27 支持 Codex、agy 和 Grok Build
+
+- `install.ps1` 新增 `-Tool` 参数，可安装到 Codex、agy、Grok Build；不带参数时仍只装 Claude Code。
+  - 原因：用户同时使用这几个工具，希望规则和命令一致。
+- 规则和命令只维护一份，其他工具的版本由脚本生成。
+  - 原因：分开维护容易不同步，Codex 和 agy 里的旧版本已经落后。
+- `-Target` 参数改为 `-HomeRoot`，指定主目录而不是 `.claude` 目录。
+
 ## 2026-12-27 重讲命令
 
 - 新增命令 `/pardon`：用户没听懂时换讲法重新解释，按内容选用公式、代码、图表或 HTML。

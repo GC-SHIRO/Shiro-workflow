@@ -1,8 +1,10 @@
 # Shiro Workflow
 
-一套个人使用的 Claude Code 工作流：两条工作原则、固定的解释方式、文件放置规则和七个命令。
+一套个人使用的工作流，支持 Claude Code、Codex、agy 和 Grok Build：两条工作原则、固定的解释方式、文件放置规则和七个命令。
 
 ## 命令
+
+Codex 里把 `/` 换成 `$`，例如 `$pardon`。
 
 | 命令 | 什么时候用 | 你会得到 |
 |---|---|---|
@@ -24,18 +26,43 @@
 
 完整内容见 [CLAUDE.md](CLAUDE.md)，修改原因见 [workflow-changelog.md](workflow-changelog.md)。
 
+## 支持的工具
+
+| 工具 | 命令写法 | 规则装到哪里 | 命令装到哪里 |
+|---|---|---|---|
+| Claude Code | `/pardon` | `~/.claude/CLAUDE.md` | `~/.claude/skills/` |
+| Codex | `$pardon` | `~/.codex/AGENTS.md` 中的一段 | `~/.codex/skills/` |
+| agy（Antigravity CLI） | `/pardon` | `~/.gemini/config/plugins/shrio-workflow/rules/` | 同一插件的 `skills/` |
+| Grok Build | `/pardon` | 默认直接读取 `~/.claude` | 默认直接读取 `~/.claude` |
+
+- **Codex**：只替换 `AGENTS.md` 里 `shiro-workflow` 标记之间的内容，你自己写的规则会保留。
+- **agy**：装成一个插件，可以用 `agy plugin disable shrio-workflow` 整体关闭。
+- **Grok Build**：默认兼容 Claude Code 的文件，装好 Claude Code 版就能用。没有 Claude Code 版时，脚本会单独装到 `~/.grok/`。
+
 ## 安装（Windows）
 
 ```powershell
 git clone https://github.com/GC-SHIRO/Shrio-workflow.git
 cd Shrio-workflow
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Tool all
 ```
 
-脚本会把文件复制到 `~/.claude`。**已有的 `CLAUDE.md` 和同名命令会被替换**，原文件先备份到 `~/.claude/workflow-backup/`。安装后新开一个会话。
+`-Tool` 可以写 `claude`、`codex`、`agy`、`grok`，用逗号分隔。`all` 会跳过没有配置目录的工具。不写 `-Tool` 时只装 Claude Code。
 
-其他系统：把 `CLAUDE.md`、`workflow-changelog.md` 和 `skills/` 下的文件夹复制到 `~/.claude/`，注意先备份自己的 `CLAUDE.md`。
+**已有的 `~/.claude/CLAUDE.md`、修改记录和同名命令会被替换**，原文件先备份到各工具目录下的 `workflow-backup/`。安装后新开一个会话。
+
+如果在 Grok 里关闭了 Claude 兼容（`[compat.claude]`），加上 `-GrokCopy` 单独安装一份。
+
+其他系统：Claude Code 用户可以把 `CLAUDE.md`、`workflow-changelog.md` 和 `skills/` 下的文件夹复制到 `~/.claude/`，注意先备份自己的 `CLAUDE.md`。脚本没有在 macOS 和 Linux 上测试过。
 
 ## 更新
 
-`/workflow-update` 修改的是 `~/.claude` 里的文件，不会自动同步到本仓库，需要手动复制后提交。
+`CLAUDE.md` 和 `skills/` 是唯一的来源，其他工具的版本由 `install.ps1` 按 `adapters.json` 生成。
+
+`/workflow-update` 只修改当前工具里的文件，不会自动同步到本仓库或其他工具。要让所有工具一致：
+
+1. 在 Claude Code 里用 `/workflow-update` 修改。
+2. 把 `~/.claude` 里改过的文件复制到本仓库并提交。
+3. 运行 `install.ps1 -Tool all`。
+
+只在其他工具里做的修改，下次安装时会被替换（有备份）。
