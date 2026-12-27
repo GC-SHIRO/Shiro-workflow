@@ -10,6 +10,9 @@ argument-hint: <新的原则，或要修改/删除的原则>
 
 输入为空时，问用户想改哪条原则，然后停下。
 
+> [!TIPS]
+> 如果你不是Claude，下面的按照你的Agent的要求来
+
 ## 1. 审查（只读）
 
 读取 `~/.claude/CLAUDE.md` 和 `~/.claude/workflow-changelog.md`，逐项检查：
