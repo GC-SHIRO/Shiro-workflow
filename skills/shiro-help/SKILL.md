@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 # 我的工作流
 
-**常用顺序**：说不清任务 → `/optim-task`；任务大 → `/swarm-it`；晚上要跑 → `/night-check`；跟不上了 → `/where-we-are`；规则不顺手 → `/workflow-update`
+**常用顺序**：说不清任务 → `/optim-task`；任务大 → `/swarm-it`；晚上要跑 → `/night-check`；跟不上了 → `/where-we-are`；回复没听懂 → `/pardon`；规则不顺手 → `/workflow-update`
 
 | 命令 | 什么时候用 | 你会得到 |
 |---|---|---|
@@ -18,6 +18,7 @@ disable-model-invocation: true
 | `/swarm-it <任务>` | 任务能拆成独立的几块 | 先确认切分表，再得到一份报告 |
 | `/night-check <任务>` | 夜间循环开跑前 | 能不能跑、还缺什么，不启动 |
 | `/where-we-are` | 不清楚现状或概念 | 由浅入深的现状解释，不改文件 |
+| `/pardon <没听懂的部分>` | 没听懂刚才的回复 | 换个讲法重讲，按需配公式、代码、图或 HTML |
 | `/workflow-update <原则>` | 想增改规则或命令 | 改动对比，同意后写入 |
 | `/shiro-help` | 忘了怎么用 | 这份说明 |
 
@@ -25,6 +26,7 @@ disable-model-invocation: true
 - 先解释，你明确说执行才动手。
 - 发现你的做法或理解可能有偏差时，会先指出并停下。
 - 解释顺序：结论 → 为什么 → 要做什么 → 需要你决定什么。
+- 任务完成后的报告不超过一千字；你问具体细节时才展开。
 
 **文件位置**
 - 实验图：`figure/`
