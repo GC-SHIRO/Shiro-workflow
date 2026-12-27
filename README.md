@@ -41,6 +41,26 @@ Codex 里把 `/` 换成 `$`，例如 `$pardon`。
 
 ## 安装（Windows）
 
+### 方式一：让 AI 安装
+
+在 Claude Code、Codex、agy 或 Grok Build 里新开一个会话，把下面这段发给它：
+
+```text
+请帮我安装这套工作流：https://github.com/GC-SHIRO/Shrio-workflow
+
+1. 把仓库克隆到一个临时目录，先读 README.md 和 install.ps1。
+2. 判断你自己是哪个工具，对应的参数是：Claude Code 用 claude，Codex 用 codex，agy 用 agy，Grok Build 用 grok。只安装到你自己这个工具。
+3. 先告诉我会新增或替换哪些文件、备份放在哪里，等我同意后再执行。
+4. 我同意后，在仓库目录运行：powershell -ExecutionPolicy Bypass -File .\install.ps1 -Tool <参数>
+5. 核对文件是否写入，告诉我结果和备份位置。出错时把原始报错给我，不要自己改写安装脚本，也不要手动拼凑文件。
+```
+
+想一次装到所有工具，把第 2 步的最后一句改成"安装到所有工具，参数用 all"。
+
+安装需要联网，还要写入用户目录下的配置文件夹。如果工具开了沙盒（限制 AI 能访问的范围），它会请求授权；无法授权时改用方式二。
+
+### 方式二：手动安装
+
 ```powershell
 git clone https://github.com/GC-SHIRO/Shrio-workflow.git
 cd Shrio-workflow
