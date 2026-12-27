@@ -148,9 +148,13 @@ foreach ($t in $tools) {
             Install-Text $root 'workflow-changelog.md' (& $convert $log)
             foreach ($n in $skills.Keys) {
                 $text = & $convert $skills[$n]
-                # agy has no switch for "only when the user asks", so the description says it.
+                # agy has no switch for "only when the user asks", so the description
+                # must say it. Only shiro-help gets a replacement description.
+                # Other commands keep their own wording.
                 if ($text -match '(?m)^disable-model-invocation: true$') {
-                    $text = [regex]::Replace($text, '(?m)^description: .*$', "description: $($adapt.agyHelpDescription)")
+                    if ($n -eq 'shiro-help') {
+                        $text = [regex]::Replace($text, '(?m)^description: .*$', "description: $($adapt.agyHelpDescription)")
+                    }
                     $text = [regex]::Replace($text, '(?m)^disable-model-invocation: true\n', '')
                 }
                 Install-Text $root "skills/$n/SKILL.md" $text
