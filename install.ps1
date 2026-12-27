@@ -1,5 +1,6 @@
 # Installs the workflow for Claude Code, Codex, Antigravity CLI (agy) and Grok Build.
-# CLAUDE.md and skills/ are the only source; other tools get versions generated from them.
+# AGENTS.md and skills/ are the only source; each tool gets versions generated from them.
+# CLAUDE.md in this repo only imports AGENTS.md, so it is never installed.
 # Existing files are backed up first. Keep this script ASCII-only: Windows PowerShell 5.1
 # misreads UTF-8 scripts without a BOM. Chinese text lives in adapters.json.
 #
@@ -47,7 +48,7 @@ function Get-ToolDir([string]$EnvName, [string]$Default) {
 }
 
 $adapt = Read-Text (Join-Path $PSScriptRoot 'adapters.json') | ConvertFrom-Json
-$rules = Read-Text (Join-Path $PSScriptRoot 'CLAUDE.md')
+$rules = Read-Text (Join-Path $PSScriptRoot 'AGENTS.md')
 $log = Read-Text (Join-Path $PSScriptRoot 'workflow-changelog.md')
 $skills = [ordered]@{}
 foreach ($d in Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'skills') -Directory | Sort-Object Name) {
